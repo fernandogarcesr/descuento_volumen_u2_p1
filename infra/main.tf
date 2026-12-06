@@ -69,7 +69,7 @@ resource "aws_lambda_function" "descuento" {
   memory_size      = var.memoria
   timeout          = var.timeout
 
-   tracing_config {
+  tracing_config {
     mode = "Active"
   }
 
