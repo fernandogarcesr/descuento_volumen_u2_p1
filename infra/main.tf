@@ -54,6 +54,11 @@ resource "aws_iam_role_policy_attachment" "logs" {
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
 
+resource "aws_iam_role_policy_attachment" "xray" {
+  role       = aws_iam_role.lambda.name
+  policy_arn = "arn:aws:iam::aws:policy/AWSXRayDaemonWriteAccess"
+}
+
 resource "aws_lambda_function" "descuento" {
   function_name    = local.nombre
   role             = aws_iam_role.lambda.arn
@@ -63,6 +68,10 @@ resource "aws_lambda_function" "descuento" {
   source_code_hash = filebase64sha256(var.jar)
   memory_size      = var.memoria
   timeout          = var.timeout
+
+   tracing_config {
+    mode = "Active"
+  }
 
   depends_on = [aws_iam_role_policy_attachment.logs]
 }
